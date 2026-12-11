@@ -1,5 +1,4 @@
 import io
-import html
 import datetime
 try:
     from weasyprint import HTML
@@ -628,10 +627,89 @@ class PDFGeneratorService:
 </body>
 </html>
 """
-        # Compile HTML string to PDF bytes via WeasyPrint
-        # Compile HTML string to PDF bytes via WeasyPrint
+        # Compile HTML string to PDF bytes via WeasyPrint, or pure-Python PDF 1.4 fallback when GTK is absent
         if not WEASYPRINT_AVAILABLE:
-            raise Exception("WeasyPrint is not available on this system due to missing GTK dependencies.")
+            return cls._generate_fallback_pdf(
+                filename=filename,
+                current_time=current_time,
+                char_count=char_count,
+                sentence_count=sentence_count,
+                plag_score_pct=plag_score_pct,
+                lexical_pct=lexical_pct,
+                hybrid_pct=hybrid_pct,
+                semantic_pct=semantic_pct,
+                original_pct=original_pct,
+                matches=matches,
+            )
         pdf_bytes = io.BytesIO()
         HTML(string=html_content).write_pdf(target=pdf_bytes)
         return pdf_bytes.getvalue()
+
+    @staticmethod
+    def _generate_fallback_pdf(
+        filename: str,
+        current_time: str,
+        char_count: int,
+        sentence_count: int,
+        plag_score_pct: int,
+        lexical_pct: int,
+        hybrid_pct: int,
+        semantic_pct: int,
+        original_pct: int,
+        matches: list[dict],
+    ) -> bytes:
+        """Pure-Python valid PDF 1.4 generator used when WeasyPrint GTK libraries are unavailable."""
+        def _pdf_escape(s: str) -> str:
+            ascii_s = s.encode("latin-1", "replace").decode("latin-1")
+            return ascii_s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+        lines = [
+            "Lemma Academic Integrity & Plagiarism Report",
+            f"Document: {filename}",
+            f"Generated: {current_time}",
+            f"Characters: {char_count} | Sentences: {sentence_count}",
+            f"Overall Plagiarism Score: {plag_score_pct}%",
+            f"Breakdown -> Lexical: {lexical_pct}% | Hybrid: {hybrid_pct}% | Semantic: {semantic_pct}% | Original: {original_pct}%",
+            "------------------------------------------------------------------",
+            f"Matched Segments ({len(matches)}):",
+        ]
+        for idx, m in enumerate(matches[:20], 1):
+            q_txt = m.get("query_sentence", {}).get("text", "")[:90]
+            ref_title = m.get("matched_sentence", {}).get("doc_title", "Unknown")[:60]
+            score_pct = int(round(m.get("score", 0.0) * 100))
+            lines.append(f"{idx}. [{m.get('match_type', 'match').upper()} {score_pct}%] {q_txt}")
+            lines.append(f"   Source: {ref_title}")
+
+        stream_cmds = ["BT", "/F1 11 Tf", "50 760 Td", "15 TL"]
+        for i, line in enumerate(lines):
+            escaped = _pdf_escape(line)
+            if i == 0:
+                stream_cmds.append(f"({escaped}) Tj")
+            else:
+                stream_cmds.append(f"T* ({escaped}) Tj")
+        stream_cmds.append("ET")
+        stream_data = "\n".join(stream_cmds).encode("latin-1")
+
+        objs = [
+            b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+            b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+            b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+            f"4 0 obj\n<< /Length {len(stream_data)} >>\nstream\n".encode("ascii") + stream_data + b"\nendstream\nendobj\n",
+            b"5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        ]
+
+        buf = io.BytesIO()
+        buf.write(b"%PDF-1.4\n")
+        offsets = [0]
+        for obj in objs:
+            offsets.append(buf.tell())
+            buf.write(obj)
+        xref_pos = buf.tell()
+        buf.write(f"xref\n0 {len(objs) + 1}\n".encode("ascii"))
+        buf.write(b"0000000000 65535 f \n")
+        for off in offsets[1:]:
+            buf.write(f"{off:010d} 00000 n \n".encode("ascii"))
+        buf.write(
+            f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
+        )
+        return buf.getvalue()

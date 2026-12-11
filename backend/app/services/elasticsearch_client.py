@@ -100,3 +100,15 @@ def search_sentences_bm25(query_text: str, k: int = 20, job_id: str = None) -> l
     except Exception as e:
         logger.error(f"[ES-Shim] TF-IDF search failed: {e}")
         return []
+
+
+def delete_job_sentences(job_id: str) -> int:
+    """Deletes ephemeral sentences belonging to a given job_id from the in-memory store."""
+    global _sentence_store
+    prefix = f"job_{job_id}_"
+    before = len(_sentence_store)
+    _sentence_store = [s for s in _sentence_store if not s["document_id"].startswith(prefix)]
+    deleted = before - len(_sentence_store)
+    if deleted > 0:
+        _rebuild_index()
+    return deleted

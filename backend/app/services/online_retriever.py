@@ -332,32 +332,19 @@ class OnlineRetrieverService:
         """
         logger.info(f"Pruning ephemeral cache for job: {job_id}")
         
-        # 1. Prune from PostgreSQL
+        # 1. Prune from SQLite (parameterized query)
         try:
             with DatabaseService.get_connection() as conn:
-                with conn.cursor() as cursor:
-                    # Cascade deletes sentences via foreign key on documents
-                    cursor.execute("DELETE FROM documents WHERE id LIKE %s;", (f"job_{job_id}_%",))
-                conn.commit()
-            logger.info(f"Pruned PostgreSQL records for job {job_id}")
+                # Cascade deletes sentences via foreign key on documents
+                conn.execute("DELETE FROM documents WHERE id LIKE ?;", (f"job_{job_id}_%",))
+            logger.info(f"Pruned SQLite records for job {job_id}")
         except Exception as e:
-            logger.error(f"Failed to prune PostgreSQL cache for job {job_id}: {e}")
+            logger.error(f"Failed to prune SQLite cache for job {job_id}: {e}")
 
-        # 2. Prune from Elasticsearch
+        # 2. Prune from Elasticsearch / TF-IDF shim
         try:
-            es = get_es_client()
-            index_name = "reference_sentences"
-            if es.indices.exists(index=index_name):
-                query = {
-                    "query": {
-                        "prefix": {
-                            "document_id": f"job_{job_id}_"
-                        }
-                    }
-                }
-                res = es.delete_by_query(index=index_name, body=query)
-                es.indices.refresh(index=index_name)
-                deleted = res.get("deleted", 0)
-                logger.info(f"Pruned {deleted} Elasticsearch sentences for job {job_id}")
+            from app.services.elasticsearch_client import delete_job_sentences
+            deleted = delete_job_sentences(job_id)
+            logger.info(f"Pruned {deleted} TF-IDF shim sentences for job {job_id}")
         except Exception as e:
-            logger.error(f"Failed to prune Elasticsearch cache for job {job_id}: {e}")
+            logger.error(f"Failed to prune TF-IDF shim cache for job {job_id}: {e}")

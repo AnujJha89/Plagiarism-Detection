@@ -1,44 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>
         (function () {
-            let theme = "dark"; // Default fallback
-            const hasManualTheme = localStorage.getItem("lemma-theme-manual");
-
-            if (hasManualTheme) {
-                theme = localStorage.getItem("lemma-theme") || "dark";
-            } else {
-                // Auto-detect system theme for all users
-                const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-                theme = systemPrefersDark ? "dark" : "light";
-            }
-
+            const saved = localStorage.getItem("lemma-theme");
+            const theme = saved === "dark" ? "dark" : "light";
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <title>Lemma - Plagiarism Analysis & Paraphrasing Platform</title>
+    <title>Lemma - Academic Integrity Workspace</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
-    <!-- Google Fonts: Inter & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/mobile.css">
 </head>
 
 <body>
-    <!-- Background Atmospheric Fog Overlays -->
-    <div class="fog-overlay fog-1"></div>
-    <div class="fog-overlay fog-2"></div>
-
     <div class="app-container collapsed" id="app-container-el">
         <script>
             (function () {
@@ -48,168 +33,75 @@
                 }
             })();
         </script>
+
         <!-- Sidebar Navigation -->
         <aside class="sidebar" id="sidebar-panel">
             <div class="sidebar-brand">
-                <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                    style="color: var(--accent-purple); flex-shrink: 0;">
-                    <path d="M7 3v11c0 2.2 1.8 4 4 4h6"></path>
-                    <circle cx="15" cy="9" r="4"></circle>
-                    <line x1="18" y1="12" x2="21" y2="15"></line>
-                    <path d="M13.5 9l1 1 1.5-1.5"></path>
-                </svg>
+                <div class="brand-badge">
+                    <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 3v11c0 2.2 1.8 4 4 4h6"></path>
+                        <circle cx="15" cy="9" r="4"></circle>
+                        <line x1="18" y1="12" x2="21" y2="15"></line>
+                    </svg>
+                </div>
                 <div class="brand-text">
                     <h1>Lemma</h1>
-                    <span>Plagiarism Engine</span>
+                    <span>Integrity Engine</span>
                 </div>
             </div>
 
             <nav class="sidebar-nav">
-                <div class="nav-section-title">Core Items</div>
+                <div class="nav-section-title">Workspaces</div>
                 <ul>
                     <li class="nav-item active" id="nav-dashboard">
                         <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                            </svg>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-aichat">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                            </svg>
-                            <span>AI Chat</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-projects">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
-                                </path>
-                            </svg>
-                            <span>My Projects</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-litreview">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            </svg>
-                            <span>Literature Review</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-citations">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5a4 4 0 0 1 4-4"></path>
-                                <path d="M16 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-5a4 4 0 0 1 4-4">
-                                </path>
-                            </svg>
-                            <span>Citations</span>
+                            <i class="fa-solid fa-house"></i>
+                            <span>Overview</span>
                         </a>
                     </li>
                     <li class="nav-item" id="nav-plagiarism">
                         <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
+                            <i class="fa-solid fa-shield-halved"></i>
                             <span>Plagiarism Check</span>
                         </a>
                     </li>
-                    <li class="nav-item" id="nav-notes">
+                    <li class="nav-item" id="nav-aichat">
                         <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10 9 9 9 8 9"></polyline>
-                            </svg>
-                            <span>Notes</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-kb">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
-                            </svg>
-                            <span>Knowledge Base</span>
-                        </a>
-                    </li>
-                </ul>
-
-                <div class="nav-section-title">Tools</div>
-                <ul>
-                    <li class="nav-item" id="nav-pdfsummary">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                            <span>PDF to Summary</span>
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span>Academic Rewrite</span>
                         </a>
                     </li>
                     <li class="nav-item" id="nav-export">
                         <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                                <polyline points="16 6 12 2 8 6"></polyline>
-                                <line x1="12" y1="2" x2="12" y2="15"></line>
-                            </svg>
-                            <span>Export</span>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span>Reports History</span>
                         </a>
                     </li>
                 </ul>
 
-                <div class="nav-section-title">System</div>
-                <ul>
-                    <li class="nav-item" id="nav-settings">
+                <div class="nav-section-title hidden" id="admin-nav-section">Administration</div>
+                <ul class="hidden" id="admin-nav-list">
+                    <li class="nav-item" id="nav-admin">
                         <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <path
-                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51-1z">
-                                </path>
-                            </svg>
-                            <span>Settings</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" id="nav-support">
-                        <a href="#">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                            </svg>
-                            <span>Help & Support</span>
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Security &amp; Spend</span>
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <div class="sidebar-footer">
-                <div class="version">v1.0.0-beta</div>
+                <div class="quota-card" id="sidebar-quota-card">
+                    <div class="quota-row">
+                        <span>Daily Cap</span>
+                        <strong id="quota-text">$0.00 / $1.00</strong>
+                    </div>
+                    <div class="quota-bar">
+                        <div class="quota-fill" id="quota-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="version">v2.0 &middot; Hardened</div>
             </div>
         </aside>
 
@@ -219,99 +111,59 @@
             <header class="global-header">
                 <div class="header-left">
                     <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Sidebar">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="3" y1="12" x2="21" y2="12"></line>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <line x1="3" y1="18" x2="21" y2="18"></line>
-                        </svg>
+                        <i class="fa-solid fa-bars"></i>
                     </button>
                     <div class="header-search-container">
-                        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
                         <input type="text" id="global-search-input"
-                            placeholder="Search across documents, chats, projects..." autocomplete="off">
+                            placeholder="Search reports by filename..." autocomplete="off">
                         <span class="search-shortcut-hint">Ctrl K</span>
                     </div>
                 </div>
                 <div class="header-right">
-                    <button class="btn btn-primary quick-new-btn" id="btn-quick-new" title="New Workspace">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                        <span>New</span>
+                    <button class="btn btn-primary quick-new-btn" id="btn-quick-new" title="New Document Check">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New Check</span>
                     </button>
-                    <div class="notification-container">
-                        <button class="notification-btn" id="notification-btn" aria-label="Notifications">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                            </svg>
-                            <span class="notification-badge" id="notification-badge"></span>
-                        </button>
-                        <div class="notification-dropdown hidden" id="notification-dropdown">
-                            <div class="notification-dropdown-header">
-                                <h3>Notifications</h3>
-                                <button id="btn-clear-notifications">Clear</button>
-                            </div>
-                            <div class="notification-list" id="notification-list">
-                                <div class="notification-empty">No new notifications</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme"
-                        style="margin-right: 0.5rem;">
-                        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="moon-icon hidden" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
+                    <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme">
+                        <i class="fa-regular fa-moon moon-icon"></i>
+                        <i class="fa-regular fa-sun sun-icon hidden"></i>
                     </button>
-                    <div class="header-profile" id="header-profile-menu">
-                        <div class="profile-avatar">R</div>
-                        <span class="profile-name">Researcher</span>
-                    </div>
+                    <button class="header-profile" id="btn-auth-trigger" title="Account &amp; Session">
+                        <div class="profile-avatar" id="profile-avatar">?</div>
+                        <span class="profile-name" id="profile-name">Sign In</span>
+                    </button>
                 </div>
             </header>
 
+            <!-- 1. OVERVIEW HOME VIEW -->
             <div class="workspace-view" id="dashboard-home-view">
                 <div class="blank-start-content">
-                    <h2 class="blank-start-title">What's next, Researcher?</h2>
+                    <span class="eyebrow-tag">Alabaster &amp; Rosewood Edition</span>
+                    <h2 class="blank-start-title" id="home-greeting">Ready to verify your manuscript?</h2>
+                    <p class="blank-start-subtitle">
+                        Upload a PDF, DOCX, or TXT document for dual-tier plagiarism detection, or paste an excerpt to rewrite it cleanly.
+                    </p>
                     <div class="blank-start-bar">
-                        <button class="bar-plus-btn" id="btn-blank-new" title="New Workspace">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
+                        <button class="bar-plus-btn" id="btn-blank-new" title="Go to Plagiarism Check">
+                            <i class="fa-solid fa-file-arrow-up"></i>
                         </button>
-                        <input type="text" id="blank-prompt-input" placeholder="Ask Lemma..." autocomplete="off">
+                        <input type="text" id="blank-prompt-input" placeholder="Paste text to rewrite or press Enter..." autocomplete="off">
+                    </div>
+                    <div class="home-quick-actions">
+                        <button class="btn btn-secondary" id="btn-home-upload">
+                            <i class="fa-solid fa-shield-halved"></i> Check Document
+                        </button>
+                        <button class="btn btn-outline" id="btn-home-reports">
+                            <i class="fa-solid fa-clock-rotate-left"></i> View Reports
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== 2. PLAGIARISM CHECKER WORKSPACE ==================== -->
+            <!-- 2. PLAGIARISM CHECKER WORKSPACE (Lazy-loaded micro-frontend) -->
             <div class="workspace-view content-grid hidden" id="dashboard-workspace">
-                <!-- Left Panel: Ingestion or Viewer -->
                 <section class="left-panel panel">
-                    <!-- Drop Zone (Shown by default) -->
                     <div class="drop-zone" id="drop-zone">
                         <div class="drop-zone-content">
                             <div class="icon-circle">
@@ -319,12 +171,11 @@
                             </div>
                             <h3>Ingest Document</h3>
                             <p class="drop-instructions">Drag and drop your file here, or click to browse</p>
-                            <span class="file-formats">Supported formats: PDF, DOCX, TXT (Max 100MB)</span>
+                            <span class="file-formats">PDF, DOCX, TXT &middot; Verified signature &amp; max 25MB</span>
                             <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
                         </div>
                     </div>
 
-                    <!-- Document Viewer (Hidden by default) -->
                     <div class="document-viewer hidden" id="document-viewer">
                         <div class="viewer-header">
                             <div class="viewer-title-area">
@@ -333,27 +184,24 @@
                             </div>
                             <div class="viewer-actions">
                                 <button class="btn btn-secondary" id="btn-reupload">
-                                    <i class="fa-solid fa-arrow-up-from-bracket"></i> Ingest New
+                                    <i class="fa-solid fa-arrow-up-from-bracket"></i> New File
                                 </button>
                                 <button class="btn btn-primary" id="btn-run-analysis" disabled>
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Run Analysis
+                                    <i class="fa-solid fa-magnifying-glass-chart"></i> Run Analysis
                                 </button>
                                 <button class="btn btn-outline hidden" id="btn-download-pdf">
-                                    <i class="fa-solid fa-file-pdf"></i> Download PDF
+                                    <i class="fa-solid fa-file-pdf"></i> Export PDF
                                 </button>
                             </div>
                         </div>
 
                         <div class="viewer-scroller">
-                            <!-- Sentences with coordinate highlighting will be rendered here -->
                             <div class="document-content-render" id="document-content-render"></div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Right Panel: Metadata & Stats -->
                 <aside class="right-panel">
-                    <!-- Document Metadata Summary -->
                     <div class="panel metadata-card">
                         <h3>Document Overview</h3>
                         <div class="stats-grid">
@@ -366,20 +214,18 @@
                                 <span class="stat-value" id="meta-sentences">-</span>
                             </div>
                         </div>
-
                         <div class="info-list">
                             <div class="info-item">
                                 <span class="info-label">File Name</span>
                                 <span class="info-val" id="meta-filename">No file uploaded</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Parser Status</span>
+                                <span class="info-label">Status</span>
                                 <span class="info-val" id="meta-status"><span class="badge badge-dim">Idle</span></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Plagiarism Matcher Metrics -->
                     <div class="panel progress-card">
                         <div class="card-header-row">
                             <h3>Integrity Profile</h3>
@@ -388,7 +234,7 @@
                             <div class="circular-progress">
                                 <div class="value-container" id="plagiarism-score-text">0%</div>
                             </div>
-                            <span class="progress-desc">Lexical & Semantic Match Score</span>
+                            <span class="progress-desc">Lexical &amp; Semantic Match Score</span>
                             <div class="progress-legend" id="progress-legend">
                                 <div class="legend-item">
                                     <span class="legend-color legend-lexical"></span>
@@ -420,41 +266,36 @@
                                 <i class="fa-regular fa-circle"></i> Lexical Matching (TF-IDF)
                             </div>
                             <div class="checklist-item" id="chk-semantic">
-                                <i class="fa-regular fa-circle"></i> Semantic Indexing (Embeddings)
+                                <i class="fa-regular fa-circle"></i> Semantic Indexing (FAISS)
                             </div>
                         </div>
                     </div>
 
-                    <!-- Sentence Detail Inspector -->
                     <div class="panel inspector-card" id="inspector-card">
-                        <h3>Sentence Coordinate Inspector</h3>
+                        <h3>Sentence Inspector</h3>
                         <p class="inspector-placeholder" id="inspector-placeholder">
-                            Hover or click on a segmented sentence in the document viewer to inspect absolute character
-                            coordinate indices.
+                            Click or hover over any segmented sentence to inspect character offsets and matched sources.
                         </p>
                         <div class="inspector-data hidden" id="inspector-data">
                             <div class="coordinate-tag-row">
-                                <span class="coord-tag"><i class="fa-solid fa-arrow-right-to-bracket"></i> Start:
-                                    <strong id="inspect-start">0</strong></span>
-                                <span class="coord-tag"><i class="fa-solid fa-arrow-right-from-bracket"></i> End:
-                                    <strong id="inspect-end">0</strong></span>
+                                <span class="coord-tag">Start: <strong id="inspect-start">0</strong></span>
+                                <span class="coord-tag">End: <strong id="inspect-end">0</strong></span>
                             </div>
                             <div class="inspector-text-block">
                                 <label>Segmented Sentence</label>
                                 <blockquote id="inspect-text">""</blockquote>
                             </div>
 
-                            <!-- Plagiarism Match details -->
                             <div class="plagiarism-match-details hidden" id="plagiarism-match-details">
                                 <div class="inspector-text-block">
-                                    <label>Integrity Check Match Info</label>
+                                    <label>Match Classification</label>
                                     <div class="match-info-row">
                                         <span class="badge" id="inspect-match-type">Lexical</span>
-                                        <span class="badge" id="inspect-match-score">98% Match</span>
+                                        <span class="badge" id="inspect-match-score">0%</span>
                                     </div>
                                 </div>
                                 <div class="inspector-text-block">
-                                    <label>Matched Source Reference</label>
+                                    <label>Matched Reference</label>
                                     <blockquote id="inspect-match-ref-text">""</blockquote>
                                     <div class="source-metadata-box">
                                         <span class="source-title" id="inspect-match-title">-</span>
@@ -463,11 +304,9 @@
                                 </div>
                             </div>
 
-                            <!-- Paraphrase Action Button -->
                             <div class="inspector-text-block hidden" id="paraphrase-result-block">
-                                <label>Paraphrased Text (Academic Rewrite)</label>
-                                <blockquote id="inspect-paraphrase-text"
-                                    style="border-left-color: var(--primary-color);">""</blockquote>
+                                <label>Rewritten Segment</label>
+                                <blockquote id="inspect-paraphrase-text">""</blockquote>
                             </div>
 
                             <button class="btn btn-full btn-outline" id="btn-quick-paraphrase">
@@ -478,50 +317,52 @@
                 </aside>
             </div>
 
-            <!-- ==================== 3. AI CHAT WORKSPACE (PARAPHRASER INTERFACE) ==================== -->
+            <!-- 3. ACADEMIC REWRITE / AI DETECTION WORKSPACE (Lazy-loaded) -->
             <div class="workspace-view content-grid hidden" id="paraphraser-workspace">
-                <!-- Left Panel: Text Input -->
                 <section class="left-panel panel">
                     <div class="panel-header-row">
-                        <h3>Plagiarism-Free Generator</h3>
-                        <span class="badge badge-purple">Ollama Llama3</span>
+                        <h3>Academic Rewrite &amp; AI Signal</h3>
+                        <span class="badge badge-rosewood">Ollama + Heuristic</span>
                     </div>
                     <div class="textarea-container">
                         <textarea id="para-input-text"
-                            placeholder="Paste your plagiarized sentence, paragraph, or document text here..."></textarea>
+                            placeholder="Paste a sentence or paragraph (max 5,000 chars for rewrite)..."></textarea>
                     </div>
                     <div class="panel-footer-row">
                         <div class="tone-selector">
-                            <label for="para-tone"><i class="fa-solid fa-sliders"></i> Tone:</label>
+                            <label for="para-tone">Tone:</label>
                             <select id="para-tone">
-                                <option value="academic">Academic & Professional</option>
+                                <option value="academic">Academic &amp; Professional</option>
                                 <option value="standard">Standard</option>
                                 <option value="creative">Creative</option>
                             </select>
                         </div>
-                        <button class="btn btn-primary" id="btn-run-paraphrase">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Paraphrase Text
-                        </button>
+                        <div style="display: flex; gap: 0.65rem;">
+                            <button class="btn btn-outline" id="btn-detect-ai">
+                                <i class="fa-solid fa-fingerprint"></i> Detect AI
+                            </button>
+                            <button class="btn btn-primary" id="btn-run-paraphrase">
+                                <i class="fa-solid fa-pen-nib"></i> Paraphrase
+                            </button>
+                        </div>
                     </div>
                 </section>
 
-                <!-- Right Panel: Paraphrased Output -->
                 <aside class="right-panel">
                     <div class="panel output-card">
                         <div class="card-header-row">
-                            <h3>Paraphrased Output</h3>
+                            <h3>Output</h3>
                             <button class="btn btn-sm btn-outline" id="btn-copy-paraphrase" disabled>
                                 <i class="fa-regular fa-copy"></i> Copy
                             </button>
                         </div>
                         <div class="output-scroller">
                             <div class="paraphrased-content-render" id="para-output-render">
-                                <span class="placeholder-text">Paraphrased text will be generated here...</span>
+                                <span class="placeholder-text">Rewritten text or AI detection signal will appear here...</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Side-by-side comparative metadata -->
                     <div class="panel diff-metadata-card">
                         <h3>Comparison Summary</h3>
                         <div class="stats-grid">
@@ -530,7 +371,7 @@
                                 <span class="stat-value" id="para-orig-words">0</span>
                             </div>
                             <div class="stat-box">
-                                <span class="stat-label">Paraphrased Words</span>
+                                <span class="stat-label">Output Words</span>
                                 <span class="stat-value" id="para-new-words">0</span>
                             </div>
                         </div>
@@ -538,103 +379,98 @@
                 </aside>
             </div>
 
-            <!-- ==================== 4. EXPORT / REPORTS WORKSPACE ==================== -->
+            <!-- 4. CURSOR-PAGINATED REPORTS WORKSPACE (Lazy-loaded) -->
             <div class="workspace-view content-grid hidden" id="reports-workspace">
-                <section class="left-panel panel" style="grid-column: span 12;">
+                <section class="left-panel panel" style="grid-column: span 2;">
                     <div class="panel-header-row">
                         <div>
                             <h3>Reports History</h3>
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-                                Access past analyses and download compiled academic integrity PDF reports.
+                                Server-persisted analysis archive using keyset cursor pagination.
                             </p>
                         </div>
-                        <button class="btn btn-sm btn-outline" id="btn-clear-history">
-                            <i class="fa-solid fa-trash-can"></i> Clear History
+                        <button class="btn btn-sm btn-outline" id="btn-refresh-reports">
+                            <i class="fa-solid fa-arrows-rotate"></i> Refresh
                         </button>
                     </div>
+
+                    <div id="reports-skeleton" class="hidden" style="margin-top: 1.25rem;"></div>
 
                     <div class="reports-table-container">
                         <table class="reports-table" id="reports-table">
                             <thead>
                                 <tr>
-                                    <th>Document Filename</th>
-                                    <th>Date Generated</th>
-                                    <th>Plagiarism Score</th>
-                                    <th>Analysis Status</th>
+                                    <th>Document</th>
+                                    <th>Created</th>
+                                    <th>Similarity</th>
+                                    <th>Status</th>
                                     <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="reports-table-body">
-                                <!-- Dynamic rows inserted here -->
-                            </tbody>
+                            <tbody id="reports-table-body"></tbody>
                         </table>
 
-                        <!-- Empty State View -->
                         <div class="empty-state-view hidden" id="reports-empty-state">
                             <div class="icon-circle">
                                 <i class="fa-solid fa-file-invoice"></i>
                             </div>
-                            <h3>No Reports Generated Yet</h3>
-                            <p>Ingest and analyze documents in the Plagiarism Checker to build your integrity reports
-                                archive.</p>
+                            <h3>No Reports Yet</h3>
+                            <p>Run a document check in the Plagiarism Check tab to populate your server-backed archive.</p>
+                        </div>
+
+                        <div class="pagination-footer hidden" id="reports-pagination-footer">
+                            <button class="btn btn-secondary" id="btn-load-more-reports">
+                                Load Older Reports
+                            </button>
                         </div>
                     </div>
                 </section>
             </div>
 
-            <!-- ==================== 5. NON-FUNCTIONAL PLACEHOLDER WORKSPACE ==================== -->
-            <div class="workspace-view hidden" id="placeholder-workspace">
-                <section class="panel placeholder-card" style="grid-column: span 12;">
-                    <div class="placeholder-content">
-                        <div class="icon-circle">
-                            <i id="placeholder-icon" class="fa-solid fa-folder-open"></i>
-                        </div>
-                        <h2 id="placeholder-title">Workspace Section</h2>
-                        <p id="placeholder-desc">This module is currently queued for expansion in a future development
-                            sprint. The local architecture and storage systems are ready for activation.</p>
-                        <div class="placeholder-sprint-badge">
-                            <span>Target Milestone: </span><strong id="placeholder-sprint">Sprint 2</strong>
-                        </div>
-                        <button class="btn btn-primary" id="btn-placeholder-back">
-                            <i class="fa-solid fa-arrow-left"></i> Return to Dashboard
-                        </button>
-                    </div>
+            <!-- 5. ADMIN SECURITY & SPEND WORKSPACE (Lazy-loaded for admin only) -->
+            <div class="workspace-view hidden" id="admin-workspace">
+                <section class="panel" id="admin-panel-content">
+                    <div class="skeleton-line"></div>
                 </section>
             </div>
         </main>
 
-        <!-- Sticky On-Device Engine Status Monitor -->
+        <!-- Sticky Engine Status Monitor -->
         <footer class="health-footer">
             <div class="health-status-container">
-                <div class="health-item" id="health-ollama" title="Ollama Model Status">
+                <div class="health-item" id="health-ollama">
                     <span class="status-indicator offline" id="health-ollama-dot"></span>
-                    <span class="health-label">Ollama (lemma-model):</span>
-                    <span class="health-status-text" id="health-ollama-text">Offline</span>
+                    <span class="health-label">Ollama:</span>
+                    <span class="health-status-text" id="health-ollama-text">Checking</span>
                 </div>
-                <div class="health-item" id="health-es" title="Elasticsearch Cluster Status">
+                <div class="health-item" id="health-es">
                     <span class="status-indicator offline" id="health-es-dot"></span>
-                    <span class="health-label">Elasticsearch:</span>
-                    <span class="health-status-text" id="health-es-text">Offline</span>
+                    <span class="health-label">TF-IDF Index:</span>
+                    <span class="health-status-text" id="health-es-text">Checking</span>
                 </div>
-                <div class="health-item" id="health-db" title="PostgreSQL Vector DB Status">
+                <div class="health-item" id="health-db">
                     <span class="status-indicator offline" id="health-db-dot"></span>
-                    <span class="health-label">PostgreSQL:</span>
-                    <span class="health-status-text" id="health-db-text">Offline</span>
+                    <span class="health-label">SQLite DB:</span>
+                    <span class="health-status-text" id="health-db-text">Checking</span>
                 </div>
-                <div class="health-item" id="health-celery" title="Background Task Activity">
+                <div class="health-item" id="health-celery">
                     <span class="status-indicator offline" id="health-celery-dot"></span>
-                    <span class="health-label">Celery Status:</span>
-                    <span class="health-status-text" id="health-celery-text">Offline</span>
+                    <span class="health-label">Worker:</span>
+                    <span class="health-status-text" id="health-celery-text">Checking</span>
                 </div>
             </div>
         </footer>
     </div>
 
-    <!-- Error/Notification Toast -->
+    <!-- Auth Modal Mount Point -->
+    <div id="auth-modal-root"></div>
+
+    <!-- Toast Container -->
     <div class="toast-container" id="toast-container"></div>
 
+    <script src="assets/js/vendor/anime.min.js"></script>
     <script src="assets/js/config.js"></script>
-    <script src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
     <script src="assets/js/mobile-ui.js"></script>
 </body>
 

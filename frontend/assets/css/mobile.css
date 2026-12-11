@@ -1,8 +1,6 @@
 /* -------------------------------------------------------------
- * Lemma Mobile-Specific Styles (mobile.css)
+ * Lemma Mobile-Specific Styles
  * ------------------------------------------------------------- */
-
-/* Safe Area Inset Management for Notch Devices */
 body {
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -10,63 +8,38 @@ body {
     padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* Mobile Base Styling Overrides */
 @media (max-width: 767px) {
-    /* 1. App Shell Flex/Grid Adjustments */
     .app-container {
-        flex-direction: column;`
+        flex-direction: column;
         height: 100vh;
         overflow: hidden;
     }
 
-    /* 2. Sidebar Navigation transformed to a Slide-out Drawer */
     .sidebar {
-        width: 280px;
+        width: 268px;
         height: 100vh;
         position: fixed;
         top: 0;
-        left: -280px; /* Hidden offscreen by default */
-        border-right: 1px solid var(--border-glass);
-        border-top: none;
-        z-index: 1000;
-        background-color: var(--surface-glass);
-        backdrop-filter: blur(25px); /* Increased blur on mobile for frosted isolation */
-        box-shadow: 10px 0 30px var(--shadow-glass);
-        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        flex-direction: column;
-        padding: 1.5rem 1.25rem;
+        left: -268px;
+        z-index: 100;
+        background-color: var(--bg-secondary);
+        border-right: 1px solid var(--border-color);
+        transition: left 0.25s ease;
+        margin-left: 0 !important;
     }
 
     .sidebar.open {
-        left: 0; /* Slide-in */
+        left: 0;
     }
 
-    .sidebar-brand {
-        display: flex !important;
-        margin-bottom: 2rem;
-    }
-
-    .sidebar-footer {
-        display: flex !important;
-        margin-top: auto;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border-color);
-    }
-
-    /* Sidebar Drawer Backdrop Overlay */
     .sidebar-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-color: rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(4px);
-        z-index: 999;
+        inset: 0;
+        background-color: rgba(46, 46, 46, 0.45);
+        z-index: 90;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.25s ease;
     }
 
     .sidebar-overlay.active {
@@ -74,170 +47,84 @@ body {
         pointer-events: auto;
     }
 
-    /* 3. Main Workspace Layout Adjustments */
     .main-content {
         padding: 1rem;
-        padding-bottom: 60px; /* Space for scroll buffer */
+        padding-bottom: 64px;
         height: 100vh;
         overflow-y: auto;
     }
 
-    /* 4. Global Header Mobile Settings */
-    .global-header {
-        height: 60px;
-        padding: 0;
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border-color);
-        background-color: transparent;
-    }
-
-    .menu-toggle-btn {
-        display: flex; /* Show menu toggle */
-    }
-
-    .header-search-container input {
-        height: 40px;
-        padding: 0 40px 0 36px;
-        font-size: 14px;
-    }
-
-    .header-search-container .search-icon {
-        left: 12px;
-    }
-
-    .search-shortcut-hint {
-        display: none; /* Hide Ctrl K on touch screen */
-    }
-
-    .quick-new-btn span, .profile-name {
-        display: none; /* Hide text, show only icon/avatar */
+    .search-shortcut-hint,
+    .quick-new-btn span,
+    .profile-name {
+        display: none;
     }
 
     .quick-new-btn {
         width: 40px;
         height: 40px;
         padding: 0;
-        border-radius: 50%;
     }
 
-    .notification-btn {
-        width: 40px;
-        height: 40px;
-    }
-
-    /* 5. Metrics Grid (Single column stack on mobile) */
-    .metrics-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .metric-card {
-        padding: 1rem;
-    }
-
-    /* 6. Workspace Split Stack layout */
-    .workspace-split {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        margin-bottom: 2rem;
-    }
-
-    /* 7. Health footer positioning on mobile */
     .health-footer {
         position: static;
         width: 100%;
         height: auto;
-        padding: 1rem;
-        background-color: var(--surface-glass);
-        border-top: 1px solid var(--border-glass);
-        box-sizing: border-box;
-    }
-
-    .health-status-container {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .health-item {
-        justify-content: flex-start;
-    }
-
-    /* Form Legibility & Zoom Prevention */
-    input, select, textarea {
-        font-size: 16px !important; /* Prevents auto-zoom on iOS Safari/Android Webview */
-    }
-
-    /* Touch Target Optimizations */
-    .btn, button, select, input, .nav-item a, .suggestion-pill {
-        min-height: 48px; /* Safe interactive target size */
-    }
-
-    .prompt-suggestions {
-        gap: 0.35rem;
-    }
-
-    .suggestion-pill {
-        padding: 0 0.75rem;
-        font-size: 0.75rem;
-    }
-
-    .doc-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-        padding: 1rem;
-    }
-
-    .doc-tags {
-        margin: 0;
-    }
-
-    .doc-actions {
-        width: 100%;
-        justify-content: flex-end;
-        border-top: 1px solid rgba(255, 255, 255, 0.03);
-        padding-top: 0.5rem;
+        padding: 0.85rem 1rem;
     }
 
     .viewer-header {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.75rem;
     }
 
-    .viewer-title-area {
-        max-width: 100%;
-    }
-    
     .viewer-actions {
-        width: 100%;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0.5rem;
     }
 
-    .viewer-actions .btn {
-        width: 100%;
-    }
-    
-    .viewer-scroller {
-        max-height: 300px;
+    input, select, textarea {
+        font-size: 16px !important;
     }
 
-    .progress-container {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
+    .mobile-tab-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        padding: 0.4rem 0;
+        z-index: 80;
     }
 
-    .progress-legend {
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
+    .mobile-tab-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+        font-size: 0.72rem;
+        padding: 0.35rem 0.75rem;
+        cursor: pointer;
     }
-}
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+    .mobile-tab-btn.active {
+        color: var(--accent-primary);
+        font-weight: 700;
+    }
+
+    .mobile-tab-view {
+        display: none !important;
+    }
+
+    .mobile-tab-view.active-tab {
+        display: flex !important;
+        flex-direction: column;
+    }
 }
